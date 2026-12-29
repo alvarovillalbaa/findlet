@@ -145,3 +145,5 @@ strict offline behavior, Developer ID/notarization and fresh downloaded-app/
 Gatekeeper acceptance remain pending. The current full-app build and ad-hoc
 preview delivery have their separate evidence above. These service checks do not establish whole-product release readiness
 or continuous protection against every external filesystem writer.
+
+[References](REFERENCES.md) · [Sources](SOURCES.md) · [Evidence limits](GAPS.md)
