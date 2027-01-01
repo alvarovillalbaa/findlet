@@ -8,6 +8,16 @@ Your documents. One small search bar.
 
 A native macOS menu-bar utility for explicitly selected Markdown and text folders, powered by actual [QMD](https://github.com/tobi/qmd). Open the panel with **Control–Option–Space**, type a query, then open or reveal a matching original file.
 
+**Check whether your notes fit the local index before setting up search.**
+
+[Download the macOS 15+ preview](https://github.com/alvarovillalbaa/findlet/releases/download/v0.1.1-preview.1/Findlet-0.1.1-macos-universal.zip) · [Offline exercise](docs/launch/index.html) · [Watch the 30-second walkthrough](docs/launch/demo.mp4) · [Five workflows](docs/launch/use-cases.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
+
+[![Findlet offline exercise showing how to check document counts and byte limits before rebuilding a local index.](docs/launch/preview.png)](docs/launch/demo.mp4)
+
+**Try the example.** Download [index.html](docs/launch/index.html) using **Download raw file** and open it locally without an account or API key. Both the video and the interactive example show a browser exercise. It calculates three size limits using fictional metadata. It reads no files, runs no QMD process and produces no search results.
+
+The ad-hoc signed preview requires existing **Node 22+, QMD 2.8.3 and compatible native bindings**. See [runtime setup](docs/runtime-setup.md), [trust limits](docs/distribution.md) and [build instructions](#build-and-set-up) before use.
+
 **Status: native setup/search/reopen/Forget and real-model service journeys verified.**
 The [native search workflow](docs/results/2026/11-13/native-search-ui.md) passed
 actual picker setup, rebuild/search, selected-original Finder reveal, default
