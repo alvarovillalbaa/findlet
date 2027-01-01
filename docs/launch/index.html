@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Findlet · Will this collection fit?</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#175ab4;--pale:#ebf3ff;--ink:#132a51}
+body{margin:auto;max-width:1180px;padding:31px;background:#f7f8fa;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{border-bottom:1px solid #dfe3e9;padding-bottom:17px}
+header b{font-size:23px;letter-spacing:-.05em}
+small,header span,.eyebrow{font:600 12px/1.45 monospace;text-transform:uppercase;letter-spacing:1px;color:var(--accent)}
+h1{font-size:clamp(34px,4.2vw,53px);line-height:1.1;letter-spacing:-.055em;margin:26px 0 8px}
+p{margin:0;color:#505d6e}
+button,input,select,label{cursor:pointer;accent-color:var(--accent)}
+button,select{background:white;color:var(--ink);font:600 15px system-ui;border:1px solid #ced5df;border-radius:10px;padding:11px 15px}
+button[aria-pressed=true],.primary{background:var(--accent);color:white;border-color:var(--accent)}
+button:hover{border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c7650b;outline-offset:3px}
+main{display:grid;grid-template-columns:1.68fr 1fr;gap:17px;margin-top:24px}
+section{min-width:0;background:white;border-radius:20px;padding:27px;border:1px solid #e1e4eb}
+h2{font-size:28px;letter-spacing:-.04em;margin:5px 0 16px;line-height:1.22}
+input[type=checkbox]{width:19px;height:19px;margin:0 10px 0 0;vertical-align:middle}
+input[type=range]{width:100%;margin:12px 0 17px}
+footer{padding-top:18px;font-size:14px;color:#586575}
+.detail{padding:15px 18px;background:var(--pale);border-radius:11px;margin:14px 0}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.meter{height:13px;border-radius:20px;overflow:hidden;background:#e8eef4;margin:8px 0 17px}
+.meter div{height:100%;background:var(--accent);border-radius:20px}
+.warn{color:#ac3109}
+#warn{min-height:47px;font-size:15px}
+#panel{background:#102e58;color:white}
+#panel small{color:#a7cdff}
+#panel input{accent-color:#77c1fa}
+#panel .row{font-size:15px}
+@media(max-width:850px){body{padding:20px 14px}main{grid-template-columns:1fr}section{padding:20px}footer{align-items:flex-start;flex-direction:column}header span{font-size:10px;text-align:right}button,select{padding:10px;font-size:14px}}
+</style>
+<header><b>Findlet</b><span>Offline exercise · Browser only</span></header>
+<h1>Will this collection fit?</h1>
+<p>Check document counts and byte limits before rebuilding a local index.</p>
+<main>
+<section>
+<small>Three size checks</small>
+<h2 id="status" aria-live="polite"></h2>
+<div id="gauges"></div>
+<p id="warn"></p>
+</section>
+<section id="panel">
+<small>Fictional collection</small>
+<h2>Adjust the inputs</h2>
+<label class="row" for="count">Documents <b id="total"></b></label>
+<input id="count" type="range" min="50" max="2500" step="50" value="1400">
+<label class="row" for="large">Largest file <b id="peak"></b></label>
+<input id="large" type="range" min="128" max="3072" step="128" value="1536">
+<label class="row" for="avg">Each other file <b id="typical"></b></label>
+<input id="avg" type="range" min="8" max="128" step="8" value="48">
+</section>
+</main>
+<footer><span>Independent illustration · No native app running</span><button id="restart">Reset example</button></footer>
+<script>
+const el=id=>document.getElementById(id);
+el("restart").onclick=()=>location.reload();
+function render(){
+  const n=Number(el("count").value), peak=Number(el("large").value), each=Number(el("avg").value);
+  el("total").textContent=n;
+  el("peak").textContent=peak+" KiB";
+  el("typical").textContent=each+" KiB";
+  const size=(peak+(n-1)*each)/1024;
+  const checks=[
+    ["Documents",n,2000,""],
+    ["Largest file",peak/1024,2," MiB"],
+    ["Total size",size,100," MiB"]
+  ];
+  el("gauges").replaceChildren();
+  const over=[];
+  for(const [name,value,max,unit] of checks){
+    const row=document.createElement("div");
+    row.className="row";
+    row.textContent=name;
+    const desc=document.createElement("b");
+    desc.textContent=value+" / "+max+unit;
+    row.append(desc);
+    const meter=document.createElement("div");
+    meter.className="meter";
+    const fill=document.createElement("div");
+    fill.style.width=Math.min(100,100*value/max)+"%";
+    if(value>max){
+      row.classList.add("warn");
+      fill.style.background="#cb4a22";
+      over.push(name.toLowerCase());
+    }
+    meter.append(fill);
+    el("gauges").append(row,meter);
+  }
+  el("status").textContent=over.length?"Rebuild exceeds limits":"Within these size limits";
+  el("warn").textContent=over.length?"Reduce "+over.join(" and ")+". The rebuild would fail instead of truncating the collection.":"Other checks still apply, including file type, UTF-8 validity and local availability.";
+}
+document.querySelectorAll("input").forEach(i=>i.oninput=render);
+render();
+</script>
+</html>
